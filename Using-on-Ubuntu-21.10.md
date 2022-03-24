@@ -32,7 +32,7 @@ When running without net-smtp:
 
 ![image](https://user-images.githubusercontent.com/701221/160009098-c74ebac5-1e91-4a03-8d83-ae9c3ae1c150.png)
 
-# Running
+# Running with Procfile.dev
 
 * `bundle exec foreman start -f Procfile.dev` produced:
 ![image](https://user-images.githubusercontent.com/701221/159929809-61755195-8ff9-4a72-b7cc-31cc56ca3804.png)
@@ -62,6 +62,7 @@ Present in terminal one of the errors that it presents in adJ:
 ![image](https://user-images.githubusercontent.com/701221/159938757-f07712fd-c1a9-43de-a203-733575bde0d3.png)
 
 
+# Running with Procfile.dev-static
 
 # Problems with react-webpack-rails-tutorial
 

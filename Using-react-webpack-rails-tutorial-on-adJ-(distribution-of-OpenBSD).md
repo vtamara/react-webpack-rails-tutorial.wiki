@@ -58,7 +58,7 @@ yarn build
 
 And finally I could see the demo running:
 
-![image](https://user-images.githubusercontent.com/701221/159907937-8fe8158e-111f-42aa-a919-7ccca7d0a793.png)
+![image](https://user-images.githubusercontent.com/701221/159908199-1d8588c9-10f5-402f-bf69-60fdc11fe312.png)
 
 # Issues with `react-webpack-rails-tutorial`
 

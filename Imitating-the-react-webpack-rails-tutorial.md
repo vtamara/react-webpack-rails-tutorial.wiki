@@ -9,13 +9,17 @@ bin/rails g scaffold comment author:text
 
 <details>
 <summary>To install on MacOS</summary>
+
 ```sh
 brew install redis
 ```
+
 </details>
 <details>
 <summary>To install on OpenBSD/adJ</summary>
+
 ```sh
 doas pkg_add redis
 ```
+
 </details>

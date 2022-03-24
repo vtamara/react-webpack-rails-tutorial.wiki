@@ -60,6 +60,8 @@ And finally I could see the demo running with the same behavior of www.reactrail
 
 ![image](https://user-images.githubusercontent.com/701221/159908199-1d8588c9-10f5-402f-bf69-60fdc11fe312.png)
 
+However I couldn't see watch mode working, I made a trivial change to `client/app/bundles/comments/actions/comentsActionCreators.js`  but it didn't start a packing process.
+
 # Issues with `react-webpack-rails-tutorial`
 
 * Documentation is not precise:

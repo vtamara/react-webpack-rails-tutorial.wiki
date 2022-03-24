@@ -21,3 +21,7 @@ sudo gem install --install-dir /var/bundle/ruby/2.7.0/ mini_racer
 ```
 
 
+# Problems with react-webpack-rails-tutorial
+
+* After bundle install it presents:
+![image](https://user-images.githubusercontent.com/701221/159927132-b0567e6d-6530-4081-a7e0-d422aaac8a5a.png)

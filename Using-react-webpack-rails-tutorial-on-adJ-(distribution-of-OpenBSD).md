@@ -1,4 +1,6 @@
 
+Version 7feaf74
+
 # Issues on adJ/OpenBSD and solutions
 
 It didn't work on adJ/OpenBSD 7.0 because it has node 12 and it requires node > 16.

@@ -62,27 +62,28 @@ And finally I could see the demo running with the same behavior of www.reactrail
 
 ![image](https://user-images.githubusercontent.com/701221/159908199-1d8588c9-10f5-402f-bf69-60fdc11fe312.png)
 
-However I couldn't see watch mode working, I made a trivial change to `client/app/bundles/comments/actions/comentsActionCreators.js`  but it didn't start a packing process.
 
-# Issues with `react-webpack-rails-tutorial`
-
-* Documentation is not precise:
-  * Procfile.hot, Procfile.static, Procfile.spec, Procfile.static.trace, Procfile.express don't exist
-* It produces in terminal some errors:
-  * Choosing any demo produces in terminal:
+However:
+* I couldn't see watch mode working, I made a trivial change to `client/app/bundles/comments/actions/comentsActionCreators.js`  but it didn't start a packing process.
+* All th tabs produce in terminal this error:
 ```
  [react_on_rails] Warning: ReactOnRails: Your registered render-function (ReactOnRails.register) for NavigationBarApp\nincorrectly returned a React Element (JSX). Instead, return a React Function Component by\nwrapping your JSX in a function. ReactOnRails v13 will throw error on this, as React Hooks do not\nwork if you return JSX. Update by wrapping the result JSX of NavigationBarApp in a fat arrow function.
 ```
-  * Choosing "React Router Demo" and "React demo" besides produce:
+
+
+# Issues with `react-webpack-rails-tutorial`
+
+* Documentation is not precise, for example `Procfile.hot`, `Procfile.static`, `Procfile.spec`, `Procfile.static.trace`, `Procfile.express` are mentioned in docs but they don't exist in repository.
+* Choosing "React Router Demo" and "React demo" besides produce in terminal:
 ```
  [react_on_rails] Error: [@formatjs/intl Error MISSING_DATA] Missing locale data for locale: \"en\" in Intl.NumberFormat. Using default lo
 cale: \"en\" as fallback. See https://formatjs.io/docs/react-intl#runtime-requirements for more details \n                                                      
 ```
-* Too many dependencies.  Running yarn shows that a simple demo requires more than 50000 npm packages:
+* Too many dependencies.  Running yarn shows that this simple demo requires more than 50000 npm packages:
 
   ![many](https://user-images.githubusercontent.com/701221/159913718-12b033ab-5883-4ba8-ae50-2b2e68b07c05.png)
 
-  And when webpack runs it requires around 10 seconds packing:
+  And when webpack runs it requires around long time packing (aroun 10s in adJ):
 
   ![longpack](https://user-images.githubusercontent.com/701221/159918028-cf7c5364-f1b8-4c44-8299-02f17a00d7cf.png)
 

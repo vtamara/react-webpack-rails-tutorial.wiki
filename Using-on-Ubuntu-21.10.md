@@ -23,14 +23,33 @@ sudo gem install --install-dir /var/bundle/ruby/2.7.0/ mini_racer
 Running `rake db:setup` produced:
 ![image](https://user-images.githubusercontent.com/701221/159928552-37cc6b86-e332-4b6f-85c0-6b35502ad6aa.png)
 
-This would not happen with bin/rails db:setup
-
+This would not happen with `bin/rails db:setup`
 
 # Running
 
 * `bundle exec foreman start -f Procfile.dev` produced:
 ![image](https://user-images.githubusercontent.com/701221/159929809-61755195-8ff9-4a72-b7cc-31cc56ca3804.png)
 because redis was already running, commenting the line in Procfile.dev worked
+
+Also in Ubuntu happens the problem with `bootstrap-loader`
+![image](https://user-images.githubusercontent.com/701221/159930392-955aecad-77c1-4cfb-8bf9-51d79cfb0bf9.png)
+
+Maybe using `npm` instead of yarn would solve this, however I don't wat so:
+```
+cd node_modules/bootstrap_loader
+yarn
+yarn build
+```
+
+In adJ and in Ubuntu preparing bootrap_loader runs regression test that present 7 errors:
+![image](https://user-images.githubusercontent.com/701221/159930980-6a8b1696-3be1-4770-82bf-564d777315c4.png)
+
+
+# Using
+The Simple React demo has a different behaviour, it doesn't add a new comment but changes the most recent:
+
+https://user-images.githubusercontent.com/701221/159935786-4815d38b-1fbf-428f-a744-3a715bf1c4e5.mp4
+
 
 
 

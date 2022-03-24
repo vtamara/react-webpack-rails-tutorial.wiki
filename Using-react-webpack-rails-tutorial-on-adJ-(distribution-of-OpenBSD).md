@@ -77,8 +77,11 @@ However I couldn't see watch mode working, I made a trivial change to `client/ap
 cale: \"en\" as fallback. See https://formatjs.io/docs/react-intl#runtime-requirements for more details \n                                                      
 ```
 * Too many dependencies.  Running yarn shows that a simple demo requires more than 50000 npm packages:
+
 ![many](https://user-images.githubusercontent.com/701221/159913718-12b033ab-5883-4ba8-ae50-2b2e68b07c05.png)
+
     And when webpack runs it requires around 10 seconds packing:
+
 ![longpack](https://user-images.githubusercontent.com/701221/159918028-cf7c5364-f1b8-4c44-8299-02f17a00d7cf.png)
 
 

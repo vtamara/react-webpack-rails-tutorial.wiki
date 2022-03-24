@@ -75,3 +75,6 @@ However I couldn't see watch mode working, I made a trivial change to `client/ap
  [react_on_rails] Error: [@formatjs/intl Error MISSING_DATA] Missing locale data for locale: \"en\" in Intl.NumberFormat. Using default lo
 cale: \"en\" as fallback. See https://formatjs.io/docs/react-intl#runtime-requirements for more details \n                                                      
 ```
+  * Running yarn shows that a simple demo requires more than 50000 npm packages:
+![many](https://user-images.githubusercontent.com/701221/159913718-12b033ab-5883-4ba8-ae50-2b2e68b07c05.png)
+

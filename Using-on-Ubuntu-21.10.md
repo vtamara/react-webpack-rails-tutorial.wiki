@@ -6,6 +6,7 @@
 * `sudo apt install nodejs` would install 12.22.5 that will not work so:
   * Install nvm with `curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.1/install.sh | bash`
   * Install a version of node that works for us `nvm install 16.14.0`
+* To install yarn: `sudo ~/.nvm/versions/node/v16.14.0/bin/npm install --global yarn`
 
 # Preparing
 
@@ -19,6 +20,12 @@ Solved by running
 ```
 sudo gem install --install-dir /var/bundle/ruby/2.7.0/ mini_racer
 ```
+Running `rake db:setup` produced:
+![image](https://user-images.githubusercontent.com/701221/159928552-37cc6b86-e332-4b6f-85c0-6b35502ad6aa.png)
+
+This would not happen with bin/rails db:setup
+
+
 
 
 # Problems with react-webpack-rails-tutorial

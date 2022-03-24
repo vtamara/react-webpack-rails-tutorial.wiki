@@ -26,6 +26,13 @@ Running `rake db:setup` produced:
 This would not happen with bin/rails db:setup
 
 
+# Running
+
+* `bundle exec foreman start -f Procfile.dev` produced:
+![image](https://user-images.githubusercontent.com/701221/159929809-61755195-8ff9-4a72-b7cc-31cc56ca3804.png)
+because redis was already running, commenting the line in Procfile.dev worked
+
+
 
 
 # Problems with react-webpack-rails-tutorial

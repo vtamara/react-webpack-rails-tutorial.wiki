@@ -10,6 +10,15 @@ bin/rails g scaffold comment author:text
 <details>
 <summary>To install on MacOS</summary>
 <p>
-With Homebrew: `brew install redis`
+```sh
+brew install redis
+```
 </p>
+<summary>To install on OpenBSD/adJ</summary>
+<p>
+```sh
+doas pkg_add redis
+```
+</p>
+
 </details>

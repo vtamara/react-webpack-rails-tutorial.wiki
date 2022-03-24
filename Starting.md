@@ -3,26 +3,60 @@
 
 # Issues on adJ/OpenBSD and solutions
 
+It didn't work on adJ/OpenBSD 7.0 because it has node 12 and it requires node > 16.
+
+On adJ 7.1a1 installing redis with `doas pkg_add redis` will result in this stack:
+
+* ruby 3.1.1
+* redis 6.2.5
+* node 16.14.0
+* postgresql 14.2
+
 
 ## Running bundle 
 
-It didn't work on adJ/OpenBSD 7.0 because it has node 12 and it requires node > 16.
+I installed gems required at `/var/www/bundler`
 
-On 7.1:
-* There is node 16.14.0
-* There is ruby 3.1.1 so we changed the ruby line in the `Gemfile`.
-* `puma` presents some issues described (with workaround) at <https://github.com/pasosdeJesus/adJ/wiki/Notas-adJ-7.1a1>
-* `libv8` has compilation issues and hence `mini_racer` will not compile.  However by default rails will use node that is good enough for a demo, and for that reason we took 
+* We changed the ruby version required in the `Gemfile`.
+* On adJ 7.1a1 `puma` presents some issues described (with workaround) at <https://github.com/pasosdeJesus/adJ/wiki/Notas-adJ-7.1a1>
+* `libv8` has compilation issues and hence `mini_racer` will not compile.  However by default rails will use node that is good enough for a demo, and for that reason in the Gemfile we wrapped mini_racer in a conditional 
 
 ## Running webpacker
 
 ![i18n-1](https://user-images.githubusercontent.com/701221/159902823-6b232c09-2dff-4245-9065-10ae21535755.png)
 
+These lines are very weird:
+```
+05:05:16 wp-client.1 |                 /home/vtamara/comp/rails/tmp/react-webpack-rails-tutorial/client/app/libs/i18n/default.js doesn't exist
+...
+05:05:16 wp-client.1 |         /home/vtamara/comp/rails/tmp/react-webpack-rails-tutorial/client/app/libs/i18n/translations.js doesn't exist
+```
+Because those files do exist.
+
+Something similiar happens with:
+![i18n-1_000](https://user-images.githubusercontent.com/701221/159903648-829569ce-206b-468f-a48f-ad8f2b2ec390.png)
+
+Because `/home/vtamara/comp/rails/tmp/react-webpack-rails-tutorial/node_modules/bootstrap-loader/lib/bootstrap.loader.js` do exists.
+
+However even with these errors, webpacker could run.
+
+
+## Running rails
 
 ![image](https://user-images.githubusercontent.com/701221/159895285-527b6762-bac8-4415-909a-12f5315cf85c.png)
 
-Required adding `net-smtp` to `Gemfile`
+Adding `net-smtp` to `Gemfile` solved this issue.
 
+After that it produces
+
+![image](https://user-images.githubusercontent.com/701221/159905138-a0e7d304-71f5-4041-bb41-68dc8c61dd03.png)
+
+I found that bootstrap-loader was needing build with
+```
+cd node_modules/bootstrap-loader
+yarn
+yarn build
+```
 
 # Issues with `react-webpack-rails-tutorial`
 

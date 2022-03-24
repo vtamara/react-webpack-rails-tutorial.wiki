@@ -53,7 +53,7 @@ The Simple React demo has a different behaviour, it doesn't add a new comment bu
 https://user-images.githubusercontent.com/701221/159935786-4815d38b-1fbf-428f-a744-3a715bf1c4e5.mp4
 
 
-Present in terminal one of the errores that it presents in adJ:
+Present in terminal one of the errors that it presents in adJ:
 ![image](https://user-images.githubusercontent.com/701221/159938757-f07712fd-c1a9-43de-a203-733575bde0d3.png)
 
 

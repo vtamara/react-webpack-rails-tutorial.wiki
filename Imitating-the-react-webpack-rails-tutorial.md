@@ -8,15 +8,8 @@ cd imitate_rwrt
 bin/rails g scaffold comment author:text 
 
 <details>
-<summary><mark><font color=darkred>Android Node Tree</font></mark>
-</summary>
+<summary>To install on MacOS</summary>
 <p>
-
-```xml
-
- <?xml version='1.0' encoding='UTF-8' standalone='yes' ?>
-
-```
-
+With Homebrew: `brew install redis`
 </p>
 </details>

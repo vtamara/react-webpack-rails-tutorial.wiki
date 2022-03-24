@@ -66,4 +66,12 @@ However I couldn't see watch mode working, I made a trivial change to `client/ap
 
 * Documentation is not precise:
   * Procfile.hot, Procfile.static, Procfile.spec, Procfile.static.trace, Procfile.express don't exist
-  * 
+  * Choosing any demo produces in console:
+```
+ [react_on_rails] Warning: ReactOnRails: Your registered render-function (ReactOnRails.register) for NavigationBarApp\nincorrectly returned a React Element (JSX). Instead, return a React Function Component by\nwrapping your JSX in a function. ReactOnRails v13 will throw error on this, as React Hooks do not\nwork if you return JSX. Update by wrapping the result JSX of NavigationBarApp in a fat arrow function.
+```
+  * Choosing "React Router Demo" and "React demo" besides produce:
+```
+ [react_on_rails] Error: [@formatjs/intl Error MISSING_DATA] Missing locale data for locale: \"en\" in Intl.NumberFormat. Using default lo
+cale: \"en\" as fallback. See https://formatjs.io/docs/react-intl#runtime-requirements for more details \n                                                      
+```

@@ -56,7 +56,7 @@ yarn
 yarn build
 ```
 
-And finally I could see the demo running:
+And finally I could see the demo running with the same behavior of www.reactrails.com
 
 ![image](https://user-images.githubusercontent.com/701221/159908199-1d8588c9-10f5-402f-bf69-60fdc11fe312.png)
 

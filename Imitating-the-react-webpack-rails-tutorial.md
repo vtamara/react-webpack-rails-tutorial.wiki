@@ -24,10 +24,13 @@ doas pkg_add redis
 
 </details>
 <details>
-<summary>To install on OpenBSD/adJ</summary>
+<summary>To install on Ubuntu</summary>
+<p>
+Once nvm is installed, and using a version, let's say 16.14.0:
 
 ```sh
-sudo apt install redis-server
+sudo ~/.nvm/versions/node/v16.14.0/bin/npm install --global yarn
 ```
 
+</p>
 </details>

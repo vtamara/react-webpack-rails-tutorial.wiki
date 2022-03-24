@@ -23,3 +23,11 @@ doas pkg_add redis
 ```
 
 </details>
+<details>
+<summary>To install on OpenBSD/adJ</summary>
+
+```sh
+sudo apt install redis-server
+```
+
+</details>

@@ -14,6 +14,8 @@ bin/rails g scaffold comment author:text
 brew install redis
 ```
 </p>
+</details>
+<details>
 <summary>To install on OpenBSD/adJ</summary>
 <p>
 ```sh

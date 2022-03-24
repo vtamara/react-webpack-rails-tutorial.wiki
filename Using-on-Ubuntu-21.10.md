@@ -27,6 +27,11 @@ Running `rake db:setup` produced:
 
 This would not happen with `bin/rails db:setup`
 
+
+When running without net-smtp:
+
+![image](https://user-images.githubusercontent.com/701221/160009098-c74ebac5-1e91-4a03-8d83-ae9c3ae1c150.png)
+
 # Running
 
 * `bundle exec foreman start -f Procfile.dev` produced:

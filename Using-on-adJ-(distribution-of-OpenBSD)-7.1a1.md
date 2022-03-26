@@ -171,6 +171,51 @@ Add new comment
 
 ```
 
+And one that aborts the tests:
+
+```
+====> React On Rails: Checking files in /home/vtamara/comp/rails/shaka/react-webpack-rails-tutorial/public/packs-test for outdated/missing bundles based on sour
+ce_path /home/vtamara/comp/rails/shaka/react-webpack-rails-tutorial/client/app                                                                                  
+                                                                                                                                                                
+                                                                                                                                                                
+Detected the following stale generated files:         
+  manifest.json                         
+                                       
+React on Rails will ensure your JavaScript generated files are up to date, using your
+`cd "/home/vtamara/comp/rails/shaka/react-webpack-rails-tutorial" && ` command.                                                                                 
+                                                                                
+You are using the React on Rails test helper.
+Either you used:                                                                
+  ReactOnRails::TestHelper.configure_rspec_to_compile_assets or
+  ReactOnRails::TestHelper.ensure_assets_compiled
+but you did not specify the config.build_test_command
+
+React on Rails is aborting your test run 
+
+If you wish to use the config/webpacker.yml compile option for tests
+them remove your call to the ReactOnRails test helper.
+
+rake aborted!                           
+Command failed with status (1): [rspec...]
+```
+
+By running 
+RAILS_ENV=test bin/rails webpacker:compile
+
+It doesn't abort anymore, the final result is:
+
+```                                                                                                                                                           
+Finished in 1.35 seconds (files took 6.55 seconds to load)                                                                                                      
+50 examples, 48 failures   
+```
+
+The most common error was:
+```
+            NotImplementedError:                                                                                                                                
+              Your OS is not supported by webdrivers gem.                                                                                                       
+``` 
+
+So trying tests in Ubuntu.
 
 # Issues with webpack
 

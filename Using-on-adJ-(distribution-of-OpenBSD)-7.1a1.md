@@ -79,7 +79,102 @@ However:
  [react_on_rails] Error: [@formatjs/intl Error MISSING_DATA] Missing locale data for locale: \"en\" in Intl.NumberFormat. Using default lo
 cale: \"en\" as fallback. See https://formatjs.io/docs/react-intl#runtime-requirements for more details \n                                                      
 ```
-* Too many dependencies.  Running yarn shows that this simple demo requires more than 50000 npm packages:
+
+# Issues running tests
+
+```
+% rake
+...
+n error occurred while loading ./spec/system/add_new_comment_spec.rb.                                                                                          
+Failure/Error: background { visit root_path }                                                                                                                   
+                                                                                                                                                                
+NoMethodError:                                                                                                                                                  
+  undefined method `background' for RSpec::ExampleGroups::AddNewComment::WhenReactRouter:Class                                                                  
+  Did you mean?  around                                                                                                                                         
+# ./spec/system/shared/contexts.rb:7:in `block in <top (required)>'                                                                                             
+# ./spec/system/add_new_comment_spec.rb:8:in `block in <top (required)>'
+# ./spec/system/add_new_comment_spec.rb:7:in `<top (required)>'
+                          
+An error occurred while loading ./spec/system/destroy_comment_spec.rb.
+Failure/Error: background { visit comments_path }
+
+NoMethodError:                          
+  undefined method `background' for RSpec::ExampleGroups::DestroyAComment::WhenFromClassicPage:Class
+  Did you mean?  around                 
+# ./spec/system/shared/contexts.rb:16:in `block in <top (required)>'
+# ./spec/system/destroy_comment_spec.rb:7:in `block in <top (required)>'
+# ./spec/system/destroy_comment_spec.rb:6:in `<top (required)>'
+```
+
+Supposing that background would be the same that before (it is for feature test according to https://stackoverflow.com/questions/19798800/how-to-run-setup-once-for-several-scenarios-in-rails-capybara-test ).
+
+After:
+```
+n error occurred while loading ./spec/system/add_new_comment_spec.rb.
+Failure/Error: include_examples "New Comment Submission", true
+                                                                                
+ArgumentError:
+  Could not find shared examples "New Comment Submission"
+# ./spec/system/add_new_comment_spec.rb:10:in `block (3 levels) in <top (required)>'
+# ./spec/system/add_new_comment_spec.rb:9:in `block (2 levels) in <top (required)>'
+# ./spec/system/add_new_comment_spec.rb:8:in `block in <top (required)>'                                                                                        
+# ./spec/system/add_new_comment_spec.rb:7:in `<top (required)>'
+                                                                                
+An error occurred while loading ./spec/system/edit_comment_spec.rb.
+Failure/Error: include_context "Form Submitted", name: :edited_name
+
+ArgumentError:
+  Could not find shared context "Form Submitted"
+# ./spec/system/edit_comment_spec.rb:16:in `block (3 levels) in <top (required)>'
+# ./spec/system/edit_comment_spec.rb:13:in `block (2 levels) in <top (required)>'
+# ./spec/system/edit_comment_spec.rb:10:in `block in <top (required)>'
+# ./spec/system/edit_comment_spec.rb:7:in `<top (required)>'
+Run options: include {:focus=>true}
+
+```
+
+In spec/system/shared/examples.rb changing
+```
+shared_examples "when New Comment Submission" do |expect_comment_count| 
+```
+with
+```
+shared_examples "New Comment Submission" do |expect_comment_count| 
+```
+And the same with other when in shared/examples.rb and shared/contexts.rb
+
+After, something else runs but some errors:
+
+```
+Randomized with seed 52553                                                                                                                             [26/1208]
+                                                                                                                                                                
+Edit a comment                                                                                                                                                  
+  when from classic page                                                                                                                                        
+    when edit is submitted                                                                                                                                      
+      comment is updated (FAILED - 1)                                                                                                                           
+    when edit is submitted with blank fields                                                                                                                    
+      comment is not updated (FAILED - 2)                                                                                                                       
+                                                                                                                                                                
+Git Commit SHA                                                                                                                                                  
+  when .source_version file exists                                                                                                                              
+    behaves like Git Commit SHA                                                                                                                                 
+rm: .source_version: No such file or directory                                                                                                                  
+      displays the current git commit (FAILED - 3)                                                                                                              
+  when .source_version file does not exist                                                                                                                      
+    behaves like Git Commit SHA                                                
+      displays the current git commit (FAILED - 4)                                                                                                              
+                                                                               
+Add new comment                                                                
+  when React Router                                                            
+    with Inline Form                                                           
+      the new comment is submitted with blank fields
+
+```
+
+
+# Issues with webpack
+
+* Too many dependencies.  Running `yarn` shows that this simple demo requires more than 50000 npm packages:
 
   ![many](https://user-images.githubusercontent.com/701221/159913718-12b033ab-5883-4ba8-ae50-2b2e68b07c05.png)
 

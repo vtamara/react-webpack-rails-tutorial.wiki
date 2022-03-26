@@ -1,36 +1,29 @@
 
 # 1. Classic 
 
+```
 doas gem install rails
-rails new imitate_rwrt --skip-javascript --skip-hotwire --skip-asset-pipeline --skip-action-text --skip-action-mailbox --skip-action-mailer --database=postgresql
-cd imitate_rwrt
+rails new tutorial_rwrt --skip-javascript --skip-hotwire --skip-asset-pipeline --skip-action-text --skip-action-mailbox --skip-action-mailer --database=postgresql
+cd tutorial_rwrt
 
-bin/rails g scaffold comment author:text 
 
-<details>
-<summary>To install on MacOS</summary>
-
-```sh
-brew install redis
 ```
+Create .env
 
-</details>
-<details>
-<summary>To install on OpenBSD/adJ</summary>
+gem 'dotenv-rails'
 
-```sh
-doas pkg_add redis
-```
+Change config/database.yml
 
-</details>
-<details>
-<summary>To install on Ubuntu</summary>
-<p>
-Once nvm is installed, and using a version, let's say 16.14.0:
+Create database
 
-```sh
-sudo ~/.nvm/versions/node/v16.14.0/bin/npm install --global yarn
-```
+bin/rails g scaffold comment author:string comment:text 
 
-</p>
-</details>
+config.hosts << "my.domain.tld"
+
+in config/application.rbk if needed
+
+bin/rails s -p 5300 -b 192.168.7.4
+
+Open http://nuevo.nocheyniebla.org:4300/comments/
+
+

@@ -64,6 +64,30 @@ Present in terminal one of the errors that it presents in adJ:
 
 # Running with Procfile.dev-static
 
+
+# Running tests
+
+Doing the same correction that in adJ:
+* Changing background with before
+* Removing when of name of shared contexts
+* Running `RAILS_ENV=test bin/rails webpack:compile` before `rake`
+
+produces as final result:
+
+```
+Finished in 1.23 seconds (files took 3.13 seconds to load)
+50 examples, 48 failures
+```
+
+The most common is:
+```
+      48.3) Failure/Error: `#{cmd}`
+            
+            Errno::ENOENT:
+              No such file or directory - --product-version
+```
+
+
 # Problems with react-webpack-rails-tutorial
 
 * After bundle install it presents:

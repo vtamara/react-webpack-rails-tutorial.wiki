@@ -16,7 +16,7 @@ Change config/database.yml
 
 Create database
 
-bin/rails g scaffold comment author:string comment:text 
+bin/rails g scaffold comment author:string text:text 
 
 config.hosts << "my.domain.tld"
 

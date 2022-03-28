@@ -171,4 +171,12 @@ So trying tests in Ubuntu.
 19:22:48 wp-client.1 | [webpack-cli] Invalid options object. React Refresh Plugin has been initialized using an options object that does not match the API schem
 a.   
 ```
+I solve by changing in `config/webpack/development.js`  the line
+```
+sockPort: devServer.port
+```
+with
+```
+sockPort: +devServer.port
+```
 

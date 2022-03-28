@@ -165,5 +165,10 @@ So trying tests in Ubuntu.
 
 * Proposes a different source_entry_path (/packs) of the proposed by shakapacker (/).  Why both don't propose the same one? Why not using `app/javascript` as source_entry_path and as analogous to `src`  in structures proposed like: <https://www.pluralsight.com/guides/file-structure-react-applications-created-create-react-app> ?
 * Proposes app/javascript/bundles, each bundle is like a microapplication with actions/ constants/   layout/      routes/      store/ components/  containers/  reducers/    startup/  . Maybe useful for closed source components that cannot have npm package (?), maybe linking from one project to other, or managing like git submodules (?)
-
+* Just after installing and trying to run it produces: 
+```
+19:22:48 wp-client.1 | [webpack-cli] Failed to load '/home/vtamara/comp/rails/shaka/tutorial_rwrt/config/webpack/webpack.config.js' config
+19:22:48 wp-client.1 | [webpack-cli] Invalid options object. React Refresh Plugin has been initialized using an options object that does not match the API schem
+a.   
+```
 
